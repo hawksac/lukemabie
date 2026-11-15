@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:">
+<title>Hardwood Scheduler · Luke Mabie</title>
+<meta name="description" content="A full 30-team, 1,230-game NBA schedule for 2027-28, built by the clingo logic solver under one house rule: back-to-backs only happen at home. Styled like a 1970s program.">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Shrikhand&family=Barlow:ital,wght@0,400;0,500;0,700;1,400&family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="stripes" aria-hidden="true"><span></span><span></span><span></span></div>
+<div class="wrap">
+  <nav class="site-nav" aria-label="Main">
+    <a class="site-brand" href="../../">Luke Mabie</a>
+    <a class="back" href="../../#workbench">Return to the Workbench</a>
+  </nav>
+
+  <header class="cover">
+    <svg class="ball" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+      <defs><clipPath id="ballclip"><circle cx="50" cy="50" r="46"/></clipPath></defs>
+      <g clip-path="url(#ballclip)">
+        <rect x="0" y="0" width="100" height="100" class="b-white"/>
+        <path class="b-red" d="M-10,8 C30,28 70,28 110,8 L110,-20 L-10,-20 Z M-10,52 C30,72 70,72 110,52 L110,72 C70,92 30,92 -10,72 Z"/>
+        <path class="b-blue" d="M-10,30 C30,50 70,50 110,30 L110,52 C70,72 30,72 -10,52 Z M-10,94 C30,114 70,114 110,94 L110,120 L-10,120 Z"/>
+        <path class="b-seam" d="M50,2 C30,30 30,70 50,98 M50,2 C70,30 70,70 50,98"/>
+      </g>
+      <circle cx="50" cy="50" r="46" class="b-rim"/>
+    </svg>
+    <div class="cover-copy">
+      <span class="eyebrow">Unofficial Schedule · 2027&ndash;28 Season · Price 25&cent;</span>
+      <h1><span class="script">The</span> Hardwood Scheduler</h1>
+      <p class="tagline">Thirty teams. 1,230 games. Not one road back-to-back.</p>
+      <p class="lede">The NBA builds its schedule with a solver and a long list of rules. This is a full 2027&ndash;28 season built the same way, by <b>clingo</b>, a logic solver: the NBA's 82-game formula, the NBA Cup, Christmas, the All-Star break, and one house rule the real league doesn't have. <b>Back-to-backs only happen at home.</b> Nobody plays a game, packs, and flies overnight to play again.</p>
+    </div>
+  </header>
+
+  <section class="nba" id="nba" aria-labelledby="nba-h">
+    <div class="season-head">
+      <h2 id="nba-h">The 2027&ndash;28 Season</h2>
+      <div class="status" id="nba-status" aria-live="polite"><span class="pill busy">Unpacking the schedule</span></div>
+    </div>
+    <div class="board" id="nba-board"></div>
+    <div class="teams nba-teams" id="nba-teams" role="group" aria-label="Show one team's schedule"></div>
+    <div class="legend" id="nba-legend"></div>
+    <div class="months nba-months" id="nba-months"></div>
+    <div class="slate" id="nba-slate" hidden aria-live="polite"></div>
+  </section>
+
+  <section class="boxscore" aria-labelledby="nba-box-h">
+    <h2 id="nba-box-h">The Box Score</h2>
+    <div class="tablewrap"><table id="nba-table"></table></div>
+    <p class="hint">Trips and stands count games in a row; rest counts nights. Miles are straight-line flights between arenas, starting and ending at home. Click a team to follow its season.</p>
+  </section>
+
+  <section class="cupwrap" aria-labelledby="cup-h">
+    <h2 id="cup-h">NBA Cup groups</h2>
+    <p class="hint">Each team plays its four group mates once, two at home and two away, on the Tuesday and Friday Cup nights from Oct 29 to Nov 26. Those games count toward the 82.</p>
+    <div class="groups" id="nba-cup"></div>
+  </section>
+
+  <section class="enc" aria-labelledby="nba-laws-h">
+    <div class="rules">
+      <span class="eyebrow">League office</span>
+      <h2 id="nba-laws-h">How the season gets made</h2>
+      <p><b>Stage 1: who plays whom.</b> The NBA formula. Four games against each division rival. Against the other ten teams in your conference, four games against six and three against four, with two of the &ldquo;threes&rdquo; from each other division. Two games against every team in the other conference. That's 82 games, 41 at home. clingo also draws the six NBA Cup groups.</p>
+      <p><b>Stage 2: which night.</b> Every game gets a date, and no schedule may break these rules:</p>
+      <ol>
+        <li><b>One game a night.</b></li>
+        <li class="star"><b>Back-to-backs happen at home.</b> If a team plays two nights running, both games are in its own building.</li>
+        <li><b>No three games in three nights, and no four in five.</b></li>
+        <li><b>Every 16 nights hold a home game and a road game,</b> so no trip or homestand runs too long.</li>
+        <li><b>No more than four nights off,</b> except around the All-Star break.</li>
+        <li><b>Rematches at least five nights apart.</b></li>
+        <li><b>Cup nights belong to the Cup.</b> Every group game lands on one, and nothing else does.</li>
+        <li><b>At least four games every night</b> there's basketball. Dark on Thanksgiving, Christmas Eve, the All-Star break (Feb 17&ndash;22), the Cup knockout nights and the eve of the finale.</li>
+        <li><b>Tradition:</b> two games on Opening Night, five on Christmas, eight on MLK Day, and all thirty teams on the final Sunday.</li>
+      </ol>
+      <p class="hint"><b>How it's solved.</b> One clingo run over all 1,230 games and 174 nights never finishes, and solving three weeks at a time paints itself into a corner by January. So a short Python script drafts the whole season in a tenth of a second, keeping the formula, the Cup and the traditions but breaking hundreds of the other rules. Then clingo repairs it, a few weeks at a time: it frees the games in that stretch, holds the rest of the season fixed, and re-dates them to break fewer rules. Hundreds of rounds later nothing is broken. Finally, clingo checks every rule over the whole season at once, and a separate Python script checks every rule again, game by game.</p>
+      <p class="hint"><b>One thing the house rule changes.</b> All thirty teams play on the final Sunday, so nobody can be on the road on Saturday, and no two Sunday hosts can meet on Saturday either. The night before the finale has to be dark.</p>
+      <p class="hint"><b>What's made up.</b> The NBA hasn't announced 2027&ndash;28 dates, so the calendar follows the 2026&ndash;27 pattern and the reported Miami All-Star weekend. There are no arena conflicts or TV windows, since that data isn't public. The real league also holds two games per team until the Cup knockouts are known. Here all 82 are scheduled up front.</p>
+    </div>
+    <div style="min-width:0">
+      <div class="codehead">
+        <span class="eyebrow">The rulebook</span>
+        <div class="row" role="group" aria-label="Code view">
+          <button type="button" class="smallbtn" data-file="nba/matchups.lp" aria-pressed="false">matchups.lp</button>
+          <button type="button" class="smallbtn" data-file="nba/dates.lp" aria-pressed="true">dates.lp</button>
+          <button type="button" class="smallbtn" data-file="nba/repair.lp" aria-pressed="false">repair.lp</button>
+        </div>
+      </div>
+      <pre id="nba-code" tabindex="0"></pre>
+    </div>
+  </section>
+
+  <header class="scale-head" id="scale">
+    <span class="eyebrow">The scale model</span>
+    <h2>Solve it live: eight clubs, 1975&ndash;76</h2>
+    <p>The full season takes minutes on a laptop. This eight-club league uses the same formula and the same house rule, small enough for clingo to solve in your browser in about a second. Flip the switch to drop the house rule and watch road back-to-backs come back.</p>
+  </header>
+
+  <div class="toolbar">
+    <button type="button" class="btn" id="new">Draw up a schedule</button>
+    <button type="button" class="btn alt" id="opt">Cut the mileage</button>
+    <button type="button" class="btn ghost" id="stop" hidden>Final buzzer</button>
+    <label class="switch"><input type="checkbox" id="b2b" checked><span>Bylaw 3: back-to-backs at home only</span></label>
+    <span class="spacer"></span>
+    <button type="button" class="smallbtn" id="share" hidden>Copy link</button>
+  </div>
+  <div class="status" id="status" aria-live="polite"><span class="pill busy">Lacing up clingo</span></div>
+
+  <section class="season" id="season" hidden aria-labelledby="season-h">
+    <div class="season-head">
+      <h2 id="season-h">The 1975&ndash;76 Season</h2>
+      <div class="teams" id="teams" role="group" aria-label="Show one club's schedule"></div>
+    </div>
+    <div class="legend" id="legend"></div>
+    <div class="months" id="months"></div>
+  </section>
+
+  <section class="boxscore" id="boxscore" hidden aria-labelledby="box-h">
+    <h2 id="box-h">The Scale Model's Box Score</h2>
+    <div class="tablewrap"><table id="table"></table></div>
+    <p class="hint" id="boxnote"></p>
+  </section>
+
+  <section class="enc" aria-labelledby="laws-h">
+    <div class="rules">
+      <span class="eyebrow">League office</span>
+      <h2 id="laws-h">The scale model's bylaws</h2>
+      <p><b>Who plays whom</b> comes straight from the NBA formula, shrunk down. Two divisions of four. You play each division rival four times, two at home and two away, and each club in the other division twice, once in each building. That's 20 games a club and 80 in the league, from November 1 to New Year's Eve.</p>
+      <p><b>The one decision</b> clingo makes is the date of each game. Everything else is a bylaw. Each one is a line that says &ldquo;no schedule may look like this&rdquo;:</p>
+      <ol>
+        <li><b>One game a night.</b> Nobody plays twice on the same date.</li>
+        <li><b>No three games in three nights.</b></li>
+        <li class="star"><b>Back-to-backs happen at home.</b> If a club plays two nights running, both games are in its own building, so nobody plays, packs and flies overnight. <span class="hint">Untick the switch to drop this bylaw and watch the road back-to-backs come back.</span></li>
+        <li><b>No road trip longer than ten days.</b> Every ten-day stretch has a home game.</li>
+        <li><b>No homestand longer than twelve days.</b> Every twelve-day stretch has a road game.</li>
+        <li><b>No week off.</b> Every club plays at least once in any seven days.</li>
+        <li><b>A week between rematches.</b> The same two clubs never meet twice within seven days.</li>
+        <li><b>Three games a night, tops,</b> so the radio network can carry them all.</li>
+        <li><b>Opening Night and New Year's Eve:</b> all eight clubs play.</li>
+        <li><b>Christmas doubleheader:</b> exactly two games, both division rivalries.</li>
+      </ol>
+      <p class="hint"><b>Cut the mileage</b> adds one line, a <code>#minimize</code> over every club's flight miles, and shows each cheaper schedule as clingo finds it. Proving one is the cheapest would take far longer, so it stops after ten seconds. A club stays wherever it last played until its next game, and everyone flies home after New Year's Eve.</p>
+    </div>
+    <div style="min-width:0">
+      <div class="codehead">
+        <span class="eyebrow">The scale model's rulebook</span>
+        <a class="smallbtn" href="schedule.lp" download>Download schedule.lp</a>
+      </div>
+      <pre id="code" tabindex="0"></pre>
+    </div>
+  </section>
+
+  <footer>Not affiliated with the NBA. Team names are used only to describe a made-up schedule; the 1975&ndash;76 clubs are invented. Built with clingo (Potassco), the same solver behind the <a href="../garden-planner/">garden planner</a>, the <a href="../whodunit/">whodunit</a> and the <a href="../hipster-menu/">hipster menu</a>. To build a different season yourself: <code>pip install clingo</code>, then <code>python3 nba/generate.py --seed 7</code> (about half an hour), then <code>python3 nba/check.py</code>.</footer>
+</div>
+<script type="module" src="nba.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

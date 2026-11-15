@@ -9,6 +9,8 @@ projects/garden-planner/             interactive planner + clingo WebAssembly
 projects/the-buck-ends-here.html  with the before/after scan slider
 projects/whodunit/                   logic mystery game; clingo writes and checks each case
 projects/hipster-menu/               menu generator; clingo obeys the Laws of Artisanal Dining (also a Python CLI)
+projects/hardwood-scheduler/         a full 2027-28 NBA schedule (30 teams, back-to-backs only at home) + a live 8-club scale model
+projects/hardwood-scheduler/nba/     the offline NBA generator: `python3 generate.py`, then `python3 check.py` (needs `pip install clingo`)
 projects/binary-clock/              binary clock (two layouts, no solver)
 css/styles.css                    all styles (light + dark mode)
 audio/<band>/<album>/             songs for the B-Sides tape player (streamed, no download links)
@@ -21,8 +23,8 @@ favicon.svg
 
 The planner's browser build and solver are served from `projects/garden-planner/`;
 the vendored `clingo-wasm` distribution includes its Apache 2.0 license.
-The whodunit and hipster menu load that same copy from `../garden-planner/vendor/clingo/`, so keep
-the two folders side by side if either one moves.
+The whodunit, hipster menu and hardwood scheduler load that same copy from `../garden-planner/vendor/clingo/`, so keep
+the folders side by side if any of them moves.
 
 ## Preview locally
 
